@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vantage — Peripheral Vision Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Onboarding modal -->
+  <div id="onboarding-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <p class="modal-logo-text">VANTAGE</p>
+        <p class="modal-logo-sub">Peripheral Vision Assistant</p>
+      </div>
+
+      <p class="modal-body">
+        Vantage is built for people with tunnel vision or retinitis pigmentosa, who can typically see only the central ~20 degrees of their visual field. A standard webcam captures far more than that — Vantage uses AI to narrate the peripheral area you can't see, read aloud in real time.
+      </p>
+
+      <div class="modal-how">
+        <p class="modal-how-title">How to use</p>
+        <p><strong>Single Shot</strong> — Tap "Describe Now" (or press Space) for an instant spoken description of what's around you.</p>
+        <p><strong>Continuous Mode</strong> — The app auto-monitors every 12 seconds and speaks aloud whenever something is detected in your periphery.</p>
+      </div>
+
+      <button class="action-btn" id="btn-get-started" onclick="dismissOnboarding()">
+        Get Started
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <h1>VANTAGE</h1>
+    <p class="subtitle">Peripheral Vision Assistant</p>
+  </header>
+
+  <main>
+    <!-- Camera -->
+    <div class="camera-wrapper">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas" hidden></canvas>
+
+      <!-- Peripheral edge overlay -->
+      <div class="center-mask" aria-hidden="true">
+        <span>CENTER<br/>(your focus)</span>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar" role="status" aria-live="polite">
+      Ready
+    </div>
+
+    <!-- Last description-->
+    <div id="description-box" class="description-box" role="region" aria-label="Latest peripheral description" aria-live="assertive">
+      Tap "Describe Now" or enable Continuous Mode to start.
+    </div>
+    <div class="controls">
+
+      <div class="mode-toggle-group" role="group" aria-label="Analysis mode">
+        <button
+          id="btn-single"
+          class="mode-btn active"
+          aria-pressed="true"
+          onclick="setMode('single')"
+        >
+          Single Shot
+        </button>
+        <button
+          id="btn-continuous"
+          class="mode-btn"
+          aria-pressed="false"
+          onclick="setMode('continuous')"
+        >
+          Continuous
+        </button>
+      </div>
+      <!-- Describe Now button -->
+      <button id="btn-describe" class="action-btn" onclick="describeNow()">
+        Describe Now
+      </button>
+
+      <!-- Continuous mode toggle -->
+      <button id="btn-toggle-continuous" class="action-btn secondary" hidden onclick="toggleContinuous()">
+        Start Continuous
+      </button>
+
+    </div>
+
+    <p class="shortcut-hint" id="shortcut-hint">Press Space to describe</p>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
